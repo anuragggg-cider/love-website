@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffd6e8, #fff1f6);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+h1, h2 { color: #e75480; }
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+}
+
+button {
+  background: #e75480;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  width: 100%;
+}
+
+button:hover { background: #d64570; }
+
+.hint { font-size: 14px; color: #777; }
+.error { color: red; }
+
+.page { display: none; }
+.page.active { display: block; }
+
+nav button {
+  width: auto;
+  margin: 5px;
+  padding: 8px 14px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 0; }
+  to { transform: translateY(-110vh); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="card" id="loginCard">
+  <h1>🔐 A Small Lock</h1>
+  <p>This page is only for someone special.</p>
+
+  <input type="password" id="password" placeholder="6 january 2026">
+  <button onclick="checkPassword()">Unlock ❤️</button>
+
+  <div class="hint">Hint: are pagli jis din tune haa bhara</div>
+  <div class="error" id="error"></div>
+</div>
+
+<!-- MAIN -->
+<div class="card" id="mainCard" style="display:none;">
+
+  <!-- MUSIC (DO NOT REMOVE CONTROLS) -->
+  <audio id="bgMusic" controls loop>
+    <source src="dooron-dooron-unplugged.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+  </audio>
+
+  <h1>Welcome ❤️</h1>
+
+  <nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('about')">About You</button>
+    <button onclick="showPage('message')">Message</button>
+    <button onclick="showPage('final')">❤️</button>
+  </nav>
+
+  <!-- ORIGINAL TEXT (UNCHANGED) -->
+  <div id="home" class="page active">
+    <p>
+      hey baby,I love you more than I know how to put into words. Thank you for always being there for me, for your quiet strength, your kindness, and the way you care without asking for anything in return. Your presence makes my days lighter and my heart calmer. I’m endlessly grateful for you, and having you in my life is something I cherish more than you’ll ever know.
+      And just so the universe hears it clearly — I LOVE YOU, always and without hesitation. ❤️
+    </p>
+  </div>
+
+  <div id="about" class="page">
+    <p>
+      It’s in the little things you do, the way you understand without being told, and the comfort your presence brings even on the hardest days. You have a way of making ordinary moments feel meaningful and of turning silence into something peaceful. With you, I feel seen, cared for, and truly understood—and that is something I never take for granted.
+    </p>
+  </div>
+
+  <div id="message" class="page">
+    <p>
+      I want you to be with me for ever and ever, and I'm gonna give my best to keep you with me and yeah my studies too.
+    </p>
+  </div>
+
+  <div id="final" class="page">
+    <p style="font-size:18px;">In every version of my future,</p>
+    <p style="font-size:22px; font-weight:bold; color:#e75480;">
+      it’s you.
+    </p>
+  </div>
+
+</div>
+
+<script>
+const CORRECT_PASSWORD = "6 january 2026";
+
+function checkPassword() {
+  const input = document.getElementById("password").value;
+  const error = document.getElementById("error");
+
+  if (input === CORRECT_PASSWORD) {
+    document.getElementById("loginCard").style.display = "none";
+    document.getElementById("mainCard").style.display = "block";
+
+    const music = document.getElementById("bgMusic");
+    music.play().catch(() => {
+      // Android may block autoplay — user can tap ▶️
+    });
+  } else {
+    error.textContent = "Wrong password 💔";
+  }
+}
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+// Floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 500);
+</script>
+
+</body>
+</html>
